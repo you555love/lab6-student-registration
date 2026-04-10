@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบลงทะเบียนนักศึกษา</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt'; 
+  } 
+  </style>
+</head>
+
+<body class="bg-gray-100">
+
+  <nav class="sticky top-0 bg-white ">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <span class="font-medium text-blue-600 font-bold ">PSU Register</span>
+      <div class="flex gap-4 items-center">
+        <a class="text-gray-600 text-sm">หน้าหลัก</a>
+        <a class="text-gray-600 text-sm">เกี่ยวกับ</a>
+        <button class="bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded">ลงทะเบียน</button>
+      </div>
+    </div>
+    </nav>
+
+    <div class="max-w-xl mx-auto mt-10 px-4">
+    <div class="bg-white rounded-lg p-6">
+    <h1 class="text-lg font-medium text-gray-800 mb-6">ลงทะเบียนนักศึกษา</h1>
+
+    <div id="form-section">
+
+        <div class="mb-4">
+          <label class="block text-sm text-gray-700 mb-1">ชื่อ-นามสกุล</label>
+          <input id="fullname" type="text" placeholder="กรอกชื่อ-นามสกุล" 
+          class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-1">
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">รหัสนักศึกษา</label>
+            <input id="studentid" type="text" placeholder="เช่น 6730611028" 
+            class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">คณะ/สาขา</label>
+            <select class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500">
+              <option> เลือกคณะ/สาขา </option>
+              <option>การคอมพิวเตอร์ (COMP)</option>
+              <option>วิศวกรรมดิจิทัล (DE)</option>
+              <option>ธุรกิจดิจิทัล (DBiz)</option>
+              <option>วิศวกรรมปัญญาประดิษฐ์และระบบอัจฉริยะ (AISE)</option>
+              <option>อื่น ๆ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-sm text-gray-700 mb-1">อีเมล</label>
+          <input id="email" type="email" placeholder="email.com , psu.ac.th" 
+          class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm text-gray-700 mb-1">เบอร์โทรศัพท์</label>
+          <input id="phone" type="tel" placeholder="0XX-XXX-XXXX" 
+          class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <button onclick="Submit(event)"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg text-sm"> ลงทะเบียน
+        </button>
+      </div>
+
+      <div id="success-section" class="hidden text-center py-6">
+        <p class="text-gray-800 text-lg font-medium">ลงทะเบียนสำเร็จ</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function Submit(event) {
+    event.preventDefault();
+    document.getElementById('form-section').classList.add('hidden');
+    document.getElementById('success-section').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
